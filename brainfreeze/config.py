@@ -17,6 +17,7 @@ DEFAULTS = {
     "nudge_percent": 50,
     "inject_max_chars": 6000,
     "breadcrumb_excerpt": True,
+    "nudge_command": "/brainfreeze:freeze",
 }
 
 
@@ -28,6 +29,7 @@ class Config:
     nudge_percent: int = 50
     inject_max_chars: int = 6000
     breadcrumb_excerpt: bool = True
+    nudge_command: str = "/brainfreeze:freeze"
     data_dir: Path = Path.home() / ".local" / "state" / "brainfreeze"
 
 

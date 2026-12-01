@@ -140,5 +140,5 @@ def handle_prompt_submit(cfg: Config, payload: dict, now: datetime, env: Mapping
         pass
     share = f" ({percent}% of window)" if percent is not None else ""
     msg = (f"brainfreeze: context has grown by {growth // 1000}k tokens{share}. "
-           "At the next natural break, suggest /brainfreeze:freeze then /clear.")
+           f"At the next natural break, suggest {cfg.nudge_command} then /clear.")
     return {"hookSpecificOutput": {"hookEventName": "UserPromptSubmit", "additionalContext": msg}}

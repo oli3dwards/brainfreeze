@@ -84,3 +84,17 @@ class StatuslineTests(TempDirCase):
         cmd = f"{sys.executable} -c \"import sys,json; print('mybar ' + json.load(sys.stdin)['model'])\""
         out = statusline({"session_id": "s4", "model": "opus"}, self.cfg, cmd, T0)
         self.assertEqual(out, "mybar opus · 🧊 –")
+
+
+class NudgeCommandTests(TempDirCase):
+    def test_custom_nudge_command(self):
+        self.cfg.nudge_command = "/checkpoint"
+        t = write_jsonl(self.tmp / "s.jsonl", [assistant(90000), assistant(195000)])
+        out = handle_prompt_submit(self.cfg, {"session_id": "s", "transcript_path": str(t)}, T0, env={})
+        self.assertIn("suggest /checkpoint then /clear", out["hookSpecificOutput"]["additionalContext"])
+
+    def test_nudge_command_from_env(self):
+        from brainfreeze.config import load_config
+        self.assertEqual(load_config({"HOME": str(self.tmp), "BRAINFREEZE_NUDGE_COMMAND": "/checkpoint"}).nudge_command,
+                         "/checkpoint")
+        self.assertEqual(load_config({"HOME": str(self.tmp)}).nudge_command, "/brainfreeze:freeze")

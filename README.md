@@ -109,6 +109,7 @@ environment variable `BRAINFREEZE_<KEY>`.
 | `nudge_percent` | `50` | ...or when this share of the window is used, whichever is first |
 | `inject_max_chars` | `6000` | Hard cap on what is loaded at session start |
 | `breadcrumb_excerpt` | `true` | Include a short excerpt of the last reply in breadcrumbs |
+| `nudge_command` | `/brainfreeze:freeze` | The save command the nudge suggests (if you use your own) |
 
 ## Headless runs
 
