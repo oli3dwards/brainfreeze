@@ -1,0 +1,23 @@
+{
+  "name": "brainfreeze",
+  "description": "Freeze your session's state into your Obsidian vault, /clear, and thaw it in a fresh, small context. Cuts long-context token cost and keeps quality up.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Oli Edwards"
+  },
+  "homepage": "https://github.com/oli3dwards/brainfreeze",
+  "repository": "https://github.com/oli3dwards/brainfreeze",
+  "license": "MIT",
+  "keywords": [
+    "context",
+    "memory",
+    "obsidian",
+    "second-brain",
+    "tokens",
+    "handover",
+    "clear"
+  ],
+  "network": {
+    "hosts": []
+  }
+}

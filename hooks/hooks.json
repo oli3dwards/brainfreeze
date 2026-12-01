@@ -1,0 +1,20 @@
+{
+  "description": "brainfreeze: thaw on session start, nudge when context grows, breadcrumb unfrozen work",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [{ "type": "command", "command": "python3 -B \"${CLAUDE_PLUGIN_ROOT}/bin/brainfreeze\" hook session-start", "timeout": 10 }]
+      }
+    ],
+    "UserPromptSubmit": [
+      { "hooks": [{ "type": "command", "command": "python3 -B \"${CLAUDE_PLUGIN_ROOT}/bin/brainfreeze\" hook prompt-submit", "timeout": 5 }] }
+    ],
+    "SessionEnd": [
+      { "hooks": [{ "type": "command", "command": "python3 -B \"${CLAUDE_PLUGIN_ROOT}/bin/brainfreeze\" hook session-end", "timeout": 10 }] }
+    ],
+    "PreCompact": [
+      { "hooks": [{ "type": "command", "command": "python3 -B \"${CLAUDE_PLUGIN_ROOT}/bin/brainfreeze\" hook pre-compact", "timeout": 10 }] }
+    ]
+  }
+}

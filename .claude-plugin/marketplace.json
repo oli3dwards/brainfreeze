@@ -1,0 +1,13 @@
+{
+  "name": "brainfreeze",
+  "description": "brainfreeze: freeze, /clear, thaw. Session state in your Obsidian vault.",
+  "owner": { "name": "Oli Edwards" },
+  "plugins": [
+    {
+      "name": "brainfreeze",
+      "description": "Freeze your session's state into your Obsidian vault, /clear, and thaw it in a fresh, small context.",
+      "version": "0.1.0",
+      "source": "./"
+    }
+  ]
+}
